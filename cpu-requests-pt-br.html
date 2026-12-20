@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solicitações de CPU no Kubernetes: exemplo prático | Zion Tech Group</title>
+<meta name="description" content="Uma comparação fictícia da CPU solicitada antes e depois de uma mudança proposta. Este guia não se conecta a um cluster nem aplica alterações.">
+<link rel="canonical" href="https://ziontechgroup.com/k8s-rightsizer-ai/cpu-requests-pt-br.html">
+<link rel="alternate" hreflang="en" href="https://ziontechgroup.com/k8s-rightsizer-ai/cpu-requests.html">
+<link rel="alternate" hreflang="pt-BR" href="https://ziontechgroup.com/k8s-rightsizer-ai/cpu-requests-pt-br.html">
+<link rel="alternate" hreflang="es" href="https://ziontechgroup.com/k8s-rightsizer-ai/cpu-requests-es.html">
+<link rel="alternate" hreflang="fr" href="https://ziontechgroup.com/k8s-rightsizer-ai/cpu-requests-fr.html">
+<link rel="alternate" hreflang="de" href="https://ziontechgroup.com/k8s-rightsizer-ai/cpu-requests-de.html">
+<link rel="alternate" hreflang="x-default" href="https://ziontechgroup.com/k8s-rightsizer-ai/cpu-requests.html">
+<style>body{margin:0;background:#0b1020;color:#e8ecf8;font:1rem/1.6 system-ui,sans-serif;overflow-wrap:anywhere}header,main,footer{width:min(48rem,calc(100% - 2rem));margin:1.25rem auto}a{color:#a8bfff}a:focus-visible,[tabindex]:focus-visible{outline:3px solid #ffe186;outline-offset:3px}section{padding:1rem;margin-block:1rem;background:#131b30;border:1px solid #58668c;border-radius:.75rem}h1,h2{line-height:1.2}table{width:100%;table-layout:fixed;border-collapse:collapse}caption{text-align:left;font-weight:700;margin-block:.4rem}th,td{padding:.38rem;border:1px solid #647096;text-align:left;vertical-align:top}nav ul{display:flex;flex-wrap:wrap;gap:.45rem 1rem;padding:0;list-style:none}nav a{display:inline-block;padding:.25rem 0}nav a[aria-current]{font-weight:700}footer{border-top:1px solid #58668c;padding-top:1rem}</style>
+</head><body>
+<header><a href="#main">Ir para o guia</a></header>
+<main id="main" tabindex="-1"><h1>Solicitações de CPU no Kubernetes: exemplo prático</h1><p>Uma comparação fictícia da CPU solicitada antes e depois de uma mudança proposta. Este guia não se conecta a um cluster nem aplica alterações.</p>
+<section aria-labelledby="cpu-request-example"><h2 id="cpu-request-example" tabindex="-1">Exemplo fictício: 3 réplicas idênticas</h2><p>Cada réplica é um Pod com um contêiner. A carga de trabalho, o período de análise e a quantidade de réplicas não mudam; muda apenas a solicitação de CPU proposta por contêiner. A unidade m indica milésimos de CPU: 1.000m equivalem a 1 unidade de CPU.</p>
+<table><caption>Solicitações de CPU antes e depois</caption><thead><tr><th scope="col">Cenário</th><th scope="col">Réplicas</th><th scope="col">Por réplica (m)</th><th scope="col">Total (m)</th></tr></thead><tbody>
+<tr><th scope="row">Antes</th><td>3</td><td>250</td><td>750</td></tr>
+<tr><th scope="row">Proposta</th><td>3</td><td>300</td><td>900</td></tr>
+</tbody></table><p>A CPU total solicitada aumenta 150m, de 750m para 900m.</p></section>
+<section aria-labelledby="review"><h2 id="review">O que essa comparação permite concluir</h2><ul><li>O Kubernetes usa as solicitações de recursos para o agendamento. O total representa a CPU solicitada, não o uso medido nem um limite de CPU.</li><li>O total não prevê custos ou economia nem comprova que há capacidade nos nós disponíveis para agendar os Pods.</li><li>Compare cargas de trabalho e períodos de análise equivalentes. O exemplo não é uma recomendação nem uma autorização para implantação.</li></ul></section>
+<h2 id="example-languages">Idiomas do guia</h2><nav aria-labelledby="example-languages"><ul><li><a lang="en" hreflang="en" href="./cpu-requests.html#cpu-request-example">English</a></li><li><a lang="pt-BR" hreflang="pt-BR" href="./cpu-requests-pt-br.html#cpu-request-example" aria-current="page">Português (Brasil)</a></li><li><a lang="es" hreflang="es" href="./cpu-requests-es.html#cpu-request-example">Español</a></li><li><a lang="fr" hreflang="fr" href="./cpu-requests-fr.html#cpu-request-example">Français</a></li><li><a lang="de" hreflang="de" href="./cpu-requests-de.html#cpu-request-example">Deutsch</a></li></ul></nav>
+</main><footer><p><a id="return-app" href="https://ziontechgroup.com/k8s-rightsizer-ai/" hreflang="en">Voltar ao K8s Rightsizer AI (em inglês)</a></p><p><a id="free-discovery" href="https://ziontechgroup.com/discovery/" hreflang="pt-BR">Acessar o Discovery on-line gratuito</a></p></footer>
+</body></html>
