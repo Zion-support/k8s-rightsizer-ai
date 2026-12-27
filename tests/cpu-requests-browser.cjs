@@ -5,8 +5,12 @@ const translations = require('../scripts/cpu-requests-locales.json');
 const root = 'https://ziontechgroup.com/k8s-rightsizer-ai/';
 const file = l => 'cpu-requests'+l[0]+'.html';
 const guide = l => root+file(l);
+const discovery = lang => 'https://ziontechgroup.com/'+(lang==='pt-BR'?'pt':lang)+'/discovery/#dq';
 const urls = Object.fromEntries([[root, 'index.html'], ...Object.values(translations).map(l => [guide(l), file(l)])]);
 const fixtures = Object.fromEntries(Object.entries(urls).map(([u,f])=>[u,fs.readFileSync(path.join(__dirname,'..',f),'utf8')]));
+for(const lang of Object.keys(translations)){
+ fixtures[discovery(lang).split('#')[0]]='<html lang="'+lang+'"><main id="dq">Discovery fixture</main></html>';
+}
 (async()=>{
  const browser=await chromium.launch(process.env.BROWSER_EXECUTABLE ? {executablePath:process.env.BROWSER_EXECUTABLE,args:['--disable-dev-shm-usage']} : {});
  try {
@@ -22,7 +26,35 @@ const fixtures = Object.fromEntries(Object.entries(urls).map(([u,f])=>[u,fs.read
    });
    await page.goto(root);
    const cta=page.locator('a.cta');
-   assert.equal(await cta.getAttribute('href'),'https://ziontechgroup.com/discovery/');
+   assert.equal(await cta.getAttribute('href'),discovery('en'));
+   assert.equal(await cta.getAttribute('lang'),'en');
+   assert.equal(await cta.getAttribute('hreflang'),'en');
+   await cta.press('Enter');
+   await page.waitForURL(discovery('en'));
+   assert.equal(await page.locator('html').getAttribute('lang'),'en');
+   assert.equal(await page.locator('#dq').isVisible(),true);
+   await page.goBack();
+   await page.waitForURL(root);
+   for(const [lang, copy] of Object.entries(translations)){
+    const expected=guide(copy)+'#cpu-request-example';
+    await page.goto(expected);
+    const link=page.locator('#free-discovery');
+    assert.equal(await link.getAttribute('href'),discovery(lang));
+    assert.equal(await link.getAttribute('lang'),lang);
+    assert.equal(await link.getAttribute('hreflang'),lang);
+    await page.locator('#return-app').press('Tab');
+    assert.equal(await page.locator(':focus').getAttribute('id'),'free-discovery');
+    await page.keyboard.press('Enter');
+    await page.waitForURL(discovery(lang));
+    assert.equal(await page.locator('html').getAttribute('lang'),lang);
+    assert.equal(await page.locator('#dq').isVisible(),true);
+    await page.goBack();
+    await page.waitForURL(expected);
+    assert.equal(await page.locator('html').getAttribute('lang'),lang);
+    assert.deepEqual(await page.locator('tbody td').allTextContents(),['3','250','750','3','300','900']);
+    console.log(lang+' '+width+' px: native Discovery keyboard roundtrip and fictional table preserved');
+   }
+   await page.goto(root);
    await cta.press('Tab');
    assert.equal(await page.locator(':focus').getAttribute('id'),'cpu-requests-guide');
    await page.keyboard.press('Enter');
@@ -37,7 +69,8 @@ const fixtures = Object.fromEntries(Object.entries(urls).map(([u,f])=>[u,fs.read
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth===document.documentElement.clientWidth),true);
     assert.deepEqual(await page.locator('tbody td').allTextContents(),['3','250','750','3','300','900']);
     assert.equal(await page.locator('#cpu-request-example').innerText(),copy[5]);
-    assert.equal(await page.locator('#free-discovery').getAttribute('href'),'https://ziontechgroup.com'+(lang==='pt-BR'?'':'/'+lang)+'/discovery/');
+    assert.equal(await page.locator('#free-discovery').getAttribute('href'),discovery(lang));
+    assert.equal(await page.locator('#free-discovery').getAttribute('lang'),lang);
     assert.equal(await page.locator('#free-discovery').getAttribute('hreflang'),lang);
     assert.equal(await page.locator('#return-app').getAttribute('href'),root);
     assert.equal(await page.locator('#return-app').getAttribute('hreflang'),'en');
