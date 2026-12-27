@@ -2,6 +2,7 @@ const {chromium} = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs'), path = require('node:path');
 const translations = require('../scripts/cpu-requests-locales.json');
+const readme = fs.readFileSync(path.join(__dirname,'..','README.md'),'utf8');
 const root = 'https://ziontechgroup.com/k8s-rightsizer-ai/';
 const file = l => 'cpu-requests'+l[0]+'.html';
 const guide = l => root+file(l);
@@ -25,6 +26,18 @@ for(const lang of Object.keys(translations)){
     return r.abort();
    });
    await page.goto(root);
+   assert.equal(await page.locator('meta[name="description"]').getAttribute('content'),"Fictional Kubernetes CPU request comparison for human review. No cluster connection, live recommendations or rollout actions. Part of the Zion App Network Batch 64 (DevOps & Platform AI).");
+   assert.equal(await page.locator('p').filter({hasText:'Review a fictional before-and-after example of Kubernetes CPU requests.'}).innerText(),"Review a fictional before-and-after example of Kubernetes CPU requests. Planning only: no cluster connection, live recommendations or rollout actions.");
+   assert.equal(await page.locator('form, script, input, iframe, textarea, button, select').count(),0);
+   assert.doesNotMatch(await page.locator('body').innerText(),/safe rollout automation|right-sizing recommendations/i);
+   assert.match(readme,/planning material only, not a recommendation or an approval to deploy/i);
+   assert.match(readme,/do not connect to a cluster, inspect live metrics/i);
+   assert.match(readme,/automate rollouts or rollback, or transfer data to other tools/i);
+   assert.doesNotMatch(readme,/recommendations from real usage|risk prediction|canary apply with automatic rollback|savings estimates per cluster|cost evidence flows/i);
+   assert.ok(readme.includes(discovery('en')));
+   for(const copy of Object.values(translations)){
+    assert.ok(readme.includes(guide(copy)+'#cpu-request-example'));
+   }
    const cta=page.locator('a.cta');
    assert.equal(await cta.getAttribute('href'),discovery('en'));
    assert.equal(await cta.getAttribute('lang'),'en');
